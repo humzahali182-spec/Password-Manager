@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>Password Manager Pro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🔐</span>
+            <div>
+                <h2>Password Manager</h2>
+                <small>PRO SECURITY</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#dashboard">🏠 لوحة التحكم</a>
+            <a href="#passwords">🔑 كلمات المرور</a>
+            <a href="#generator">⚡ مولّد كلمات المرور</a>
+            <a href="#security">🛡️ تقييم الأمان</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            تخزين محلي مشفر
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>مدير كلمات المرور</h1>
+                <p>إدارة وحماية حساباتك الرقمية</p>
+            </div>
+            <button id="lockBtn" class="secondary-btn">🔒 قفل الخزنة</button>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <span class="welcome-label">PERSONAL SECURITY VAULT</span>
+                    <h2>مرحباً بك في خزنتك الرقمية 👋</h2>
+                    <p>كل كلمات المرور الخاصة بك في مكان واحد وبحماية مشفرة.</p>
+                </div>
+                <div class="welcome-icon">🛡️</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>🔑</span>
+                    <p>إجمالي الحسابات</p>
+                    <strong id="totalPasswords">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>💪</span>
+                    <p>كلمات المرور القوية</p>
+                    <strong id="strongPasswords">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>🛡️</span>
+                    <p>حالة الخزنة</p>
+                    <strong id="vaultStatus">مغلقة</strong>
+                </div>
+            </div>
+        </section>
+
+        <section id="generator" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>⚡ مولّد كلمات المرور</h2>
+                    <p>أنشئ كلمات مرور عشوائية وقوية.</p>
+                </div>
+            </div>
+
+            <label for="passwordLength">طول كلمة المرور</label>
+            <div class="length-row">
+                <input type="range" id="passwordLength"
+                       min="8" max="64" value="20">
+                <strong id="lengthValue">20</strong>
+            </div>
+
+            <div class="generator-options">
+                <label><input type="checkbox" id="includeUppercase" checked> أحرف كبيرة A-Z</label>
+                <label><input type="checkbox" id="includeLowercase" checked> أحرف صغيرة a-z</label>
+                <label><input type="checkbox" id="includeNumbers" checked> أرقام 0-9</label>
+                <label><input type="checkbox" id="includeSymbols" checked> رموز !@#$%</label>
+            </div>
+
+            <div class="generated-row">
+                <input type="text" id="generatedPassword"
+                       placeholder="كلمة المرور ستظهر هنا" readonly>
+                <button id="copyBtn" class="secondary-btn">نسخ</button>
+            </div>
+
+            <button id="generateBtn" class="primary-btn">⚡ توليد كلمة مرور جديدة</button>
+        </section>
+
+        <section id="security" class="panel">
+            <h2>🛡️ اختبار قوة كلمة المرور</h2>
+            <p class="muted">اكتب كلمة تجريبية لمعرفة مستوى قوتها.</p>
+
+            <input type="password" id="passwordInput"
+                   placeholder="أدخل كلمة المرور للتقييم">
+
+            <div class="strength-bar">
+                <div id="strengthProgress"></div>
+            </div>
+
+            <div class="strength-result">
+                <span id="strengthText">لم يتم التقييم بعد</span>
+                <span id="strengthPercentage">0%</span>
+            </div>
+        </section>
+
+        <section id="passwords" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>🔑 الحسابات المحفوظة</h2>
+                    <p>إدارة بيانات تسجيل الدخول الخاصة بك.</p>
+                </div>
+                <button id="addPasswordBtn" class="primary-btn">+ إضافة حساب</button>
+            </div>
+
+            <input type="search" id="searchInput"
+                   placeholder="🔍 ابحث عن موقع أو حساب...">
+
+            <div id="passwordList" class="password-list"></div>
+            <p id="emptyMessage" class="empty-message">لا توجد حسابات محفوظة حتى الآن.</p>
+        </section>
+
+    </main>
+</div>
+
+<!-- شاشة فتح وإنشاء الخزنة -->
+<div id="vaultOverlay" class="overlay">
+    <div class="vault-box">
+        <div class="vault-logo">🔐</div>
+        <h2 id="vaultTitle">خزنتك الرقمية</h2>
+        <p id="vaultDescription">أنشئ كلمة مرور رئيسية لحماية بياناتك.</p>
+
+        <input type="password" id="masterPassword"
+               placeholder="كلمة المرور الرئيسية"
+               autocomplete="new-password">
+
+        <input type="password" id="confirmMasterPassword"
+               placeholder="تأكيد كلمة المرور الرئيسية">
+
+        <button id="vaultActionBtn" class="primary-btn full-btn">
+            إنشاء الخزنة
+        </button>
+
+        <p id="vaultMessage" class="vault-message"></p>
+        <small>تذكّر كلمة المرور الرئيسية. لا يمكن استعادة الخزنة بدونها.</small>
+    </div>
+</div>
+
+<!-- نافذة إضافة وتعديل حساب -->
+<div id="accountModal" class="overlay hidden">
+    <div class="vault-box account-box">
+        <h2 id="modalTitle">إضافة حساب جديد</h2>
+
+        <form id="accountForm">
+            <label>اسم الموقع أو الخدمة</label>
+            <input id="siteName" required maxlength="100"
+                   placeholder="مثال: Google">
+
+            <label>البريد الإلكتروني أو اسم المستخدم</label>
+            <input id="username" required maxlength="150"
+                   placeholder="example@email.com">
+
+            <label>كلمة المرور</label>
+            <div class="password-field">
+                <input id="accountPassword" type="password"
+                       required maxlength="500" placeholder="كلمة المرور">
+                <button type="button" id="toggleAccountPassword"
+                        class="secondary-btn">إظهار</button>
+            </div>
+
+            <label>رابط الموقع (اختياري)</label>
+            <input id="siteUrl" type="url" maxlength="500"
+                   placeholder="https://example.com">
+
+            <div class="modal-actions">
+                <button type="button" id="cancelModalBtn"
+                        class="secondary-btn">إلغاء</button>
+                <button type="submit" class="primary-btn">حفظ الحساب</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/strength.js"></script>
+<script src="js/generator.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
